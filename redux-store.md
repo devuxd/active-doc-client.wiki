@@ -10,6 +10,7 @@
 | RuleTable | newOrEditRule, ruleTable, hash | ruleTable, newOrEditRule | 
 | TableOfContents | ruleTable, tagTable, hash | ruleTable, newOrEditRule | 
 | GraphicalEditor | ruleTable, ws, newOrEditRule | newOrEditRule, ruleTable |
+| GenerateXPath | ws | newOrEditRule |
 
 
 
