@@ -26,4 +26,4 @@ This class lists utility methods:
 
 - `arrayMove`: move an element of an array in index `old_index` to `new_index`.
 
-- `webSocketManager`
+- [`webSocketManager`](https://github.com/devuxd/active-doc-client/wiki/WebSocketManager): a class for building a connection with WebSocket and receive data. 
