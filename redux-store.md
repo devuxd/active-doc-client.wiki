@@ -6,11 +6,11 @@ initial_state = {
 		index: 0,
 	        title: "",
 	        description: "",
-	        tags: [],
-	        grammar: "",
+	        tags: [],  // array of tag names from tagTable
+	        grammar: "",  // the rule written in the RulePad grammar, not required
 	        ruleType: {constraint: "NONE", checkFor: [], type: "WITHIN"},
-	        quantifier: {detail: "", command: ""},
-	        constraint: {detail: "", command: ""},
+	        quantifier: {detail: "", xpathQuery: [""]}, // detail is not required
+	        constraint: {detail: "", xpathQuery: [""]}, // detail is not required
 	        rulePanelState: {
 	            editMode: false,
 	            title: "",
@@ -20,40 +20,40 @@ initial_state = {
 	            filesFolders: [],
 	            constraintXPath: "",
 	            quantifierXPath: "",
-	            autoCompleteArray: [],
-	            activeTab: 0,
-	            guiState: {guiTree: {...initial_graphicalElementTree}, guiElements: {...initial_graphicalElements}, ruleType: ""}
+	            autoCompleteArray: [{text: "", id: ""}],
+	            graphicalEditorState: {guiTree: {...initial_graphicalElementTree}, guiElements: {...initial_graphicalElements}, ruleType: ""}
 	        },
 	        xPathQueryResult: [
-	            data: {
-	                quantifierResult: [{filePath: "", snippet: "", xml: {fileName: "", xml: ""}}]
-	                satisfied: 0,
-	                satisfiedResult: [],
-	                violated: 0,
-	                violatedResult: [],
-	            }
-	            filePath: ""
+                    {
+	                data: {
+	                    quantifierResult: [{filePath: "", snippet: "", xml: {fileName: "", xml: ""}}]
+    	                    satisfied: 0,
+	                    satisfiedResult: [],
+	                    violated: 0,
+	                    violatedResult: [],
+	                },
+	                filePath: ""
+                     }
 	         ]
 	}
     ],
     tagTable: [],
     xmlFiles: [],
     projectHierarchy: {},
-    hash: ["index"],
-    ignoreFile: false,
+    currentHash: ["index"],
+    ignoreFileChange: false,
     displayEditRuleTutorial: true, // display the tour guide for edit rule
     message: "init",
-    filePath: "",
+    openFilePath: "",
     hashManager: {
         history: ["#/index"],
-        clicked: false,
-        activeHash: 0,
+        activeHashIndex: 0,
         forwardDisable: "disabled",
-        backDisable: "disabled"
+        backDisable: "disabled",
+        clickedOnButtons: false // used only in the reducer
     },
     
-    // rulePadState
-    newOrEditRule: {
+    rulePadState: {
         isEditMode: false,
         title: "",
         description: "",
@@ -67,7 +67,7 @@ initial_state = {
         sentMessages: [],
         receivedMessages: [],
 
-        guiState: {
+        graphicalEditorState: {
             ruleType: "", // "Must" or "MustBeEqualTo"
             guiTree: {...initial_graphicalElementTree},
             guiElements: {...initial_graphicalElements}
@@ -85,7 +85,7 @@ initial_state = {
 | App | hash | hash |
 | [WebSocketManager](https://github.com/devuxd/active-doc-client/wiki/WebSocketManager) | ignoreFile, message | ws, projectHierarchy, ruleTable, tagTable, filePath, ignoreFile, newOrEditRule (partial), xmlFiles |
 | HeaderBar | tagTable, hash, ws, ignoreFile, filePath, projectHierarchy | tagTable |
-| NavBar | hash | hash |
+| NavBar | hashManager | hash, hashManager |
 | RulePad| ruleTable, tagTable, xmlFiles, ws, projectHierarchy, newOrEditRule, message, displayEditRuleTutorial | ignoreFile, newOrEditRule, ruleTable, newOrEditRule |
 | RulePanel | ruleTable, tagTable, hash, ws, message | ignoreFile, ruleTable, newOrEditRule |
 | RuleTable | newOrEditRule, ruleTable, hash | ruleTable, newOrEditRule | 
