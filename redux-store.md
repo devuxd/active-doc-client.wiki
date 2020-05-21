@@ -7,10 +7,17 @@ initial_state = {
 	        title: "",
 	        description: "",
 	        tags: [],  // array of tag names from tagTable
+                checkForFilesFolders: [""], 
+                checkForFilesFoldersConstraints: "INCLUDE", // or EXCLUDE.
+                processFilesFolders: "WITHIN", // BETWEEN or MIXED
+                quantifierXPathQuery: [""],
+                constraintXPathQuery: [""],
+
+                quantifierQueryType: "", // when processFilesFolders is MIXED: FIND_FROM_TEXT or RETURN_TO_BASE
+                constraintQueryType: "",
+
 	        grammar: "",  // the rule written in the RulePad grammar, not required
-	        ruleType: {constraint: "NONE", checkFor: [], type: "WITHIN"},
-	        quantifier: {detail: "", xpathQuery: [""]}, // detail is not required
-	        constraint: {detail: "", xpathQuery: [""]}, // detail is not required
+
 	        rulePanelState: {
 	            editMode: false,
 	            title: "",
@@ -26,10 +33,10 @@ initial_state = {
 	        xPathQueryResult: [
                     {
 	                data: {
-	                    quantifierResult: [{filePath: "", snippet: "", xml: {fileName: "", xml: ""}}]
+	                    quantifierResult: [{filePath: "", snippet: "", xml: {fileName: "", xml: ""}}], // filePath and xml.fileName are the same, except for a '/', xml is sent to the server as a whole object
     	                    satisfied: 0,
 	                    satisfiedResult: [],
-	                    violated: 0,
+	                    violated: 0,
 	                    violatedResult: [],
 	                },
 	                filePath: ""
@@ -37,9 +44,17 @@ initial_state = {
 	         ]
 	}
     ],
-    tagTable: [],
-    xmlFiles: [],
-    projectHierarchy: {},
+    tagTable: [{tagName: "", detail: ""}],
+    xmlFiles: [{filePath: "", xml: ""}],
+    projectHierarchy: {
+	    children:  [{canonicalPath:"",fileName: "", fileType: "", isDirectory: false, name: "", parent:""},{}],
+	    properties: {
+		    canonicalPath: "",
+			isDirectory:  true,
+			name: "",
+			parent:  ""
+		}
+    },
     currentHash: ["index"],
     ignoreFileChange: false,
     displayEditRuleTutorial: true, // display the tour guide for edit rule
