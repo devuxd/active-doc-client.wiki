@@ -55,6 +55,7 @@ initial_state = {
 			parent:  ""
 		}
     },
+    projectPath: "",
     currentHash: ["index"],
     ignoreFileChange: false,
     displayEditRuleTutorial: true, // display the tour guide for edit rule
@@ -98,8 +99,8 @@ initial_state = {
 | Class Name | Read Store Data | Edit Store Data |
 |--|--|--|
 | App | hash | hash |
-| [WebSocketManager](https://github.com/devuxd/active-doc-client/wiki/WebSocketManager) | ignoreFile, message | ws, projectHierarchy, ruleTable, tagTable, filePath, ignoreFile, newOrEditRule (partial), xmlFiles |
-| HeaderBar | tagTable, hash, ws, ignoreFile, filePath, projectHierarchy | tagTable |
+| [WebSocketManager](https://github.com/devuxd/active-doc-client/wiki/WebSocketManager) | ignoreFile, message | ws, projectHierarchy, projectPath, ruleTable, tagTable, filePath, ignoreFile, newOrEditRule (partial), xmlFiles |
+| HeaderBar | tagTable, hash, ws, ignoreFile, filePath, projectPath | tagTable |
 | NavBar | hashManager | hash, hashManager |
 | RulePad| ruleTable, tagTable, xmlFiles, ws, projectHierarchy, newOrEditRule, message, displayEditRuleTutorial | ignoreFile, newOrEditRule, ruleTable, newOrEditRule |
 | RulePanel | ruleTable, tagTable, hash, ws, message | ignoreFile, ruleTable, newOrEditRule |
