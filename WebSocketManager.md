@@ -9,7 +9,7 @@ The receiving messages are:
 
 ```
 {
-	index: number,
+	ID: number,
 	title: "",
 	description: "",
 	tags: [""],
@@ -20,7 +20,7 @@ The receiving messages are:
 }
 ```
 
-- `TAG_TABLE`: the array of tags `{tagName: "", detail: ""}`
+- `TAG_TABLE`: the array of tags `{ID: number, tagName: "", detail: ""}`
 
 - `PROJECT_HIERARCHY`: custom tree of the project:
 
@@ -29,22 +29,25 @@ canonicalPath, parent, name, isDirectory, properties
 Directories >> children
 files >> fileType, fileName
 ```
+- `PROJECT_PATH`: the path of the project. 
 
 - `VERIFY_RULES`: A single to ignite the processing of rules.
 
 - `UPDATE_XML`: the data of the new xml `{filePath: "", xml: ""}`
 
-- `CHECK_RULES_FOR_FILE`: the file name
+- `CHECK_RULES_FOR_FILE`: the file path
 
-- `UPDATE_TAG`: the new description of a tag `{tagName: "", detail: ""}`
+- `UPDATE_TAG`: the new description of a tag `{tagID: number, tagInfo:{ID: number, tagName: "", detail: ""}}`
+
+- `FAILED_UPDATE_TAG`: information of a tag that failed to get updated.
 
 - `UPDATE_RULE`: the updated information of a rule
 
 ```
 {
-	ruleIndex: number, 
-	rule: {
-			index: number,
+	ruleID: number, 
+	ruleInfo: {
+			ID: number,
 			title: "",
 			description: "",
 			tags: [""],
@@ -55,6 +58,8 @@ files >> fileType, fileName
 		}
 }
 ```
+
+- `FAILED_UPDATE_RULE`: information of a rule that failed to get updated 
 
 - `UPDATE_TAG_TABLE`: a signal for the updated tagTable
 
@@ -66,9 +71,9 @@ files >> fileType, fileName
 
 ```
 {
-	ruleIndex: number, 
+	ruleID: number, 
 	rule: {
-			index: number,
+			ID: number,
 			title: "",
 			description: "",
 			tags: [""],
@@ -80,6 +85,8 @@ files >> fileType, fileName
 }
 ```
 
+- `FAILED_NEW_RULE`: information of a rule that failed to get stored 
+
 - `NEW_TAG`: information of a new tag
 
 ```
@@ -89,4 +96,6 @@ files >> fileType, fileName
 }
 ```
 
-- `SHOW_RULES_FOR_FILE`: the file path for which the rules are filtered. Only the filePath is shown in `message.data`
+- `FAILED_NEW_TAG`: information of a tag that failed to get stored 
+
+- `FILE_CHANGE`: the file path for which the rules are filtered. Only the filePath is shown in `message.data`
