@@ -9,7 +9,7 @@ The receiving messages are:
 
 ```
 {
-	ID: number,
+	index: "number",
 	title: "",
 	description: "",
 	tags: [""],
@@ -20,7 +20,7 @@ The receiving messages are:
 }
 ```
 
-- `TAG_TABLE`: the array of tags `{ID: number, tagName: "", detail: ""}`
+- `TAG_TABLE`: the array of tags `{ID: "number", tagName: "", detail: ""}`
 
 - `PROJECT_HIERARCHY`: custom tree of the project:
 
@@ -37,7 +37,7 @@ files >> fileType, fileName
 
 - `CHECK_RULES_FOR_FILE`: the file path
 
-- `UPDATE_TAG`: the new description of a tag `{tagID: number, tagInfo:{ID: number, tagName: "", detail: ""}}`
+- `UPDATE_TAG`: the new description of a tag `{tagID: "number", tagInfo:{ID: "number", tagName: "", detail: ""}}`
 
 - `FAILED_UPDATE_TAG`: information of a tag that failed to get updated.
 
@@ -45,9 +45,9 @@ files >> fileType, fileName
 
 ```
 {
-	ruleID: number, 
+	ruleID: "number", 
 	ruleInfo: {
-			ID: number,
+			index: "number",
 			title: "",
 			description: "",
 			tags: [""],
@@ -71,9 +71,9 @@ files >> fileType, fileName
 
 ```
 {
-	ruleID: number, 
-	rule: {
-			ID: number,
+	ruleID: "number", 
+	ruleInfo: {
+			ID: "number",
 			title: "",
 			description: "",
 			tags: [""],
@@ -91,8 +91,8 @@ files >> fileType, fileName
 
 ```
 {
-	tag: {tagName: "", detail: ""},
-	tagName: ""
+	tagID: "number"
+        tagInfo: {ID: "number", tagName: "", detail: ""},
 }
 ```
 
