@@ -7,16 +7,20 @@ The receiving messages are:
 
 - `RULE_TABLE`: the array of rule objects 
 
-```
+```javascript
 {
 	index: "number",
 	title: "",
 	description: "",
 	tags: [""],
-	ruleType: { constraint:"FOLDER"|"NONE", checkFor:[""], type: "WITHIN"|"BETWEEN"|"MIXED"},
-	quantifier: {detail: "", command: XPath}
-	constraint: {detail: "", command1: XPath, command2: XPath, command3: XPath},
-	grammar: ""
+	checkForFilesFolders: ["relative path 1", "relative path 2"],
+        checkForFilesFoldersConstraints: "",       // <one of the predefined values>
+        processFilesFolders: "",                   // <one of the predefined values>      
+        quantifierQueryType: "",                   // <one of the predefined values>
+        quantifierXPathQuery: ["XPath Query 1", "XPath Query 2"],
+        constraintQueryType: "",                   // <one of the predefined values>
+        constraintXPathQuery: ["XPath Query 1", "XPath Query 2"],
+	grammar: ""                                // optional
 }
 ```
 
@@ -43,18 +47,11 @@ files >> fileType, fileName
 
 - `UPDATE_RULE`: the updated information of a rule
 
-```
+```javascript
 {
 	ruleID: "number", 
 	ruleInfo: {
-			index: "number",
-			title: "",
-			description: "",
-			tags: [""],
-			ruleType: { constraint:"FOLDER"|"NONE", checkFor:[""], type: "WITHIN"|"BETWEEN"|"MIXED"},
-			quantifier: {detail: "", command: XPath}
-			constraint: {detail: "", command1: XPath, command2: XPath, command3: XPath},
-			grammar: ""
+                 // rule properties
 		}
 }
 ```
@@ -69,18 +66,11 @@ files >> fileType, fileName
 
 - `NEW_RULE`: information of a new rule
 
-```
+```javascript
 {
 	ruleID: "number", 
 	ruleInfo: {
-			ID: "number",
-			title: "",
-			description: "",
-			tags: [""],
-			ruleType: { constraint:"FOLDER"|"NONE", checkFor:[""], type: "WITHIN"|"BETWEEN"|"MIXED"},
-			quantifier: {detail: "", command: XPath}
-			constraint: {detail: "", command1: XPath, command2: XPath, command3: XPath},
-			grammar: ""
+			// rule properties
 		}
 }
 ```
@@ -89,7 +79,7 @@ files >> fileType, fileName
 
 - `NEW_TAG`: information of a new tag
 
-```
+```javascript
 {
 	tagID: "number"
         tagInfo: {ID: "number", tagName: "", detail: ""},
