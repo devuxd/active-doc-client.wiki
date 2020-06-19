@@ -64,7 +64,7 @@ Run the app:
 | Error in Chrome | Possible solution |
 |--|--|
 | `npm run start*` takes too long to start | Open `active-doc-client` project in Webstorm or Visual Studio (not IntelliJ) and run the script from the IDE terminal - Restart the system (to free ports) |   
-| The tool fails to connect to the IDE (because of busy ports), `WebSocket connection to 'ws://localhost:8887/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED` |  Check if a project is open in IntelliJ - Restart IntelliJ - Restart the system (to free ports) |
+| The tool fails to connect to the IDE `WebSocket connection to 'ws://localhost:8887/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED` |  Check if a project is open in IntelliJ - Restart IntelliJ - Restart the system (to free ports) |
 | The tool doesn't show rules and tags | Check the open project in the IDE - Restart the IDE and refresh the web app |
 | The rules are shown, but no match or violation is detected | Check whether srcML created the ASTs - Check the srcML version|
 | The fpMax doesn't show results | Check if srcMl works properly - Check if `spmf.jar` library exists in the root directory of the project |
