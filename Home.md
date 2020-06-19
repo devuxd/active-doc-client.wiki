@@ -1,5 +1,3 @@
-# ACTIVE DOCUMENTATION
-
 ActiveDocumentation is implemented as IntelliJ plugin.
 This tool has 2 components. The IDE connector and the Main component.
 The IDE connector must be installed as a plugin for IntelliJ. 
