@@ -3,7 +3,7 @@ The tags are currently defined by users. Users can add new tags in RulePad.
 The description of the tag can also be updated in the tool.
 The data is then stored in `tagTable.json`. E.g., [here](https://github.com/devuxd/CrowdCoding-ActiveDocumentation/blob/learningDR/tagTable.json). Alternatively, tags can be directly added/edited in this file (the data is not yet validated and incorrect formats may break the tool).
 
-### Are the rules on the table of contents pages provided by the user?
+### Are the rules on the table of contents page provided by the user?
 Similar to tags, rules are also provided by the user and displayed in the Table of Contents and other pages (except the Mining Rules page).
 Users can add new rules or update them in RulePad.
 The data is then stored in `ruleTable.json`. E.g., [here](https://github.com/devuxd/CrowdCoding-ActiveDocumentation/blob/learningDR/ruleTable.json). Alternatively, rules can be directly added/edited in this file (the data is not yet validated and incorrect formats may break the tool).
