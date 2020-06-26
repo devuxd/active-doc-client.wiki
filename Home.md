@@ -5,7 +5,7 @@ The Main component is a web-application and is executable in the browser.
 
 ## Installing srcML
 
-Install the tool version *0.9.5* from http://131.123.42.38/lmcrs/beta/ 
+Install srcML version *0.9.5* from http://131.123.42.38/lmcrs/beta/ 
 
 ### macOs
 
@@ -17,6 +17,20 @@ If the operating system is macOS and the installation failed with incompatible v
 	* cmake 
 2. Then from the El Capitan package (also available in this package), put the executable `srcml` file in `/usr/local/bin` and `libsrcml.dylib` in `/usr/local/lib`.
 
+### Windows
+
+1. Make sure you are installing srcML 0.9.5. The current srcML version is 1.0.0, so you will have to go to the "previous releases" link at the bottom of the "srcML Download" page.
+2. On Windows, use the installation wizard to install srcML.
+3. Make sure the path that is selected  for installation is "C:\Program Files\srcML 0.9.5\". On Windows, this is likely not the default installation path, so be sure to change it if not.
+
+In the case that you install srcML, but run the console and get the error:
+```Cannot run program “C:\Program Files\srcML 0.9.5\bin\srcml” ```
+Because the system cannot find the file specified
+In the `bin` folder there is a `srcml.exe`, it is likely that you have not:
+- installed the right version of srcML 0.9.5, and/or
+- installed srcML in the right path
+
+Uninstall all places where srcML has been installed. Make sure you have the right srcML version. Follow the installation wizard and be sure to select the correct path for installation: "C:\Program Files\srcML 0.9.5\".
 
 
 
