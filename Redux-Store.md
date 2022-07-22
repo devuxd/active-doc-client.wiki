@@ -1,48 +1,46 @@
+
 ```javascript
 initial_state = {
     ws: null,
     ruleTable: [
-	{
-		index: 0,
-	        title: "",
-	        description: "",
-	        tags: [],  // array of tag names from tagTable
-                checkForFilesFolders: [""], 
-                checkForFilesFoldersConstraints: "INCLUDE", // or EXCLUDE.
-                processFilesFolders: "WITHIN", // BETWEEN or MIXED
-                quantifierXPathQuery: [""],
-                constraintXPathQuery: [""],
+        {
+            index: "1",
+            title: "",
+            description: "",
+            tags: [],
+            grammar: "",
+            checkForFilesFolders: [""],
+            checkForFilesFoldersConstraints: "INCLUDE", // or EXCLUDE
+            processFilesFolders: "WITHIN",
+            quantifierXPathQuery: [],
+            constraintXPathQuery: [],
 
-                quantifierQueryType: "", // when processFilesFolders is MIXED: FIND_FROM_TEXT or RETURN_TO_BASE
-                constraintQueryType: "",
+            quantifierQueryType: "",
+            constraintQueryType: "",
 
-	        grammar: "",  // the rule written in the RulePad grammar, not required
-
-	        rulePanelState: {
-	            editMode: false,
-	            title: "",
-	            description: "",
-	            ruleTags: [],
-	            folderConstraint: "",
-	            filesFolders: [],
-	            constraintXPath: "",
-	            quantifierXPath: "",
-	            autoCompleteArray: [{text: "", id: ""}],
-	            graphicalEditorState: {guiTree: {...initial_graphicalElementTree}, guiElements: {...initial_graphicalElements}, ruleType: ""}
-	        },
-	        xPathQueryResult: [
-                    {
-	                data: {
-	                    quantifierResult: [{filePath: "", snippet: "", xml: {fileName: "", xml: ""}}], // filePath and xml.fileName are the same, except for a '/', xml is sent to the server as a whole object
-    	                    satisfied: 0,
-	                    satisfiedResult: [],
-	                    violated: 0,
-	                    violatedResult: [],
-	                },
-	                filePath: ""
-                     }
-	         ]
-	}
+            rulePanelState: {
+                editMode: false,
+                title: "",
+                description: "",
+                ruleTags: [],
+                folderConstraint: "",
+                filesFolders: [],
+                constraintXPath: "",
+                quantifierXPath: "",
+                autoCompleteArray: [],
+                graphicalEditorState: {guiTree: {...initial_graphicalElementTree}, guiElements: {...initial_graphicalElements}, ruleType: ""}
+            },
+            xPathQueryResult: [{
+                data: {
+                    quantifierResult: [{filePath: "", snippet: "", xml: {fileName: "", xml: ""}}],
+                    satisfied: 0,
+                    satisfiedResult: [],
+                    violated: 0,
+                    violatedResult: []
+                },
+                filePath: ""
+            }]
+        }
     ],
     tagTable: [{tagName: "", detail: ""}],
     xmlFiles: [{filePath: "", xml: ""}],
@@ -57,7 +55,7 @@ initial_state = {
     },
     projectPath: "",
     currentHash: ["index"],
-    ignoreFileChange: false,
+    ignoreFileChange: false, // ignore the file switching in the IDE
     displayEditRuleTutorial: true, // display the tour guide for edit rule
     message: "init",
     openFilePath: "",
@@ -88,6 +86,48 @@ initial_state = {
             guiTree: {...initial_graphicalElementTree},
             guiElements: {...initial_graphicalElements}
         }
+    },
+
+    // mining Rules *
+    minedRulesState: {
+        // see miningRulesCore/extractFeatures/createFeatureMetaDataMap()
+        featureMetaData: {
+            featureInfoContainers: {
+                featureInfo: {},
+                featureInfoReverse: {},
+                featureMap: {},
+                featureMapReverse: {}
+            },
+            featureGroups: {spec: {}, usage: {}}
+        },
+        groupingMetaData: {
+            groupMapping: {},
+            fileMapping:{}
+        },
+        focusedElementData: {
+            filePath: "",
+            identifier: "",
+            mapFocusedElementToFeaturesKey: ""
+        },
+        doiInformation: {
+            recentVisitedFiles: [],
+            recentSearches: [],
+            recentVisitedElements: []
+        },
+        minedRules: []
+    },
+    featureSelection: {
+        filePath: "",
+        startOffset: "",
+        endOffset: "",
+        startLineOffset: "",
+        lineNumber: "",
+        lineText: "",
+        selectedText: "",
+        xpath: "",
+        modifiedSelectedText: "",
+        idMap: {},
+        displayTextArray: []
     }
 };
 ```
@@ -98,16 +138,18 @@ initial_state = {
 
 | Class Name | Read Store Data | Edit Store Data |
 |--|--|--|
-| App | hash | hash |
-| [WebSocketManager](https://github.com/devuxd/active-doc-client/wiki/WebSocketManager) | ignoreFile, message | ws, projectHierarchy, projectPath, ruleTable, tagTable, openFilePath, ignoreFile, newOrEditRule (partial), xmlFiles |
-| HeaderBar | tagTable, hash, ws, ignoreFile, openFilePath, projectPath | tagTable |
-| NavBar | hashManager | hash, hashManager |
-| RulePad| ruleTable, tagTable, xmlFiles, ws, projectHierarchy, newOrEditRule, message, displayEditRuleTutorial | ignoreFile, newOrEditRule, ruleTable, newOrEditRule |
-| RulePanel | ruleTable, tagTable, hash, ws, message | ignoreFile, ruleTable, newOrEditRule |
-| RuleTable | newOrEditRule, ruleTable, hash | ruleTable, newOrEditRule | 
-| TableOfContents | ruleTable, tagTable, hash | ruleTable, newOrEditRule | 
-| GraphicalEditor | ruleTable, ws, newOrEditRule | newOrEditRule, ruleTable |
-| GenerateXPath | ws | newOrEditRule |
+| App | currentHash, loadingGif | currentHash |
+| [WebSocketManager](https://github.com/devuxd/active-doc-client/wiki/WebSocketManager) | ignoreFileChange, projectPath, featureMetaData | loadingGif, ws, projectHierarchy, projectPath, ruleTable, tagTable, openFilePath, ignoreFileChange, rulePadState.receivedMessages, xmlFiles, minedRulesState*, doiInformation*, featureSelection* |
+| HeaderBar | tagTable, currentHash, ws, projectPath, openFilePath | |
+| NavBar | hashManager | hashManager |
+| RulePanel | ruleTable, tagTable, currentHash, openFilePath, ws, message | ignoreFileChange, rulePanelState, ruleTable |
+| RuleTable | rulePadState, ruleTable, currentHash, tagTable | ruleTable, rulePanelState, ignoreFileChange | 
+| TableOfContents | ruleTable, tagTable, currentHash | ruleTable, rulePanelState, ignoreFileChange | 
+| RulePad| ruleTable, tagTable, xmlFiles, ws, projectHierarchy, rulePadState, displayEditRuleTutorial | ignoreFileChange, rulePadState, ruleTable, displayEditRuleTutorial |
+| GraphicalEditor | ruleTable, ws, rulePadState | rulePadState, ruleTable |
+| GenerateXPath | ws | rulePadState |
+| LearnDesignRulesComponent* | ws, xmlFiles, minedRulesState*, projectPath, message | minedRulesState* |
+| FeatureSelection* | featureSelection*, projectPath, message | featureSelection*, doiInformation* |
 
-
+* The states and classes related to Mining Rules.
 
