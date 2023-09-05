@@ -62,7 +62,7 @@ After installing the plugin, the tool starts upon opening projects in the IDE.
 Download the web app of ActiveDocumentation: (learningDR branch) 
 https://github.com/devuxd/active-doc-client
 
-Install the dependencies (node modules) for the app: `npm install`
+Install the dependencies (node modules) for the app: `npm install --legacy-peer-deps`
 
 Run the app:  
 - for Mac and Linux:   `npm run start-Mac`
