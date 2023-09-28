@@ -38,28 +38,20 @@ When installing srcml, you may encounter the following error message: `srcml: er
 This issue may arise due to differences in OpenSSL versions on modern Linux systems. To resolve this problem, please follow these steps:
 
 1. Download the required libssl package:
-```bash
-wget http://nz2.archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl1.1_1.1.1f-1ubuntu2.19_amd64.deb
-```
+`wget http://nz2.archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl1.1_1.1.1f-1ubuntu2.19_amd64.deb`
 
 2. Install the downloaded package using dpkg (replace `libssl1.1_1.1.1f-1ubuntu2.19_amd64.deb` with the actual filename if it has changed):
-```bash
-sudo dpkg -i libssl1.1_1.1.1f-1ubuntu2.19_amd64.deb
-```
+`sudo dpkg -i libssl1.1_1.1.1f-1ubuntu2.19_amd64.deb`
 
 Ensure that you are using the most up-to-date .deb files.
 
 To verify the successful installation of the correct version of srcml and check its version:
 
 1. Use the following command to list the installed srcml packages:
-```bash
-apt list --installed | grep srcml
-```
+`apt list --installed | grep srcml`
 
 2. To confirm whether srcml is correctly installed and functioning, run:
-```bash
-srcml <supported_file_name>
-```
+`srcml <supported_file_name>`
 
 ## Preparing the Environment for using the tool
 
