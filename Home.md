@@ -65,8 +65,9 @@ https://github.com/devuxd/active-doc-client
 Install the dependencies (node modules) for the app: `npm install --legacy-peer-deps`
 
 Run the app:  
-- for Mac and Linux:   `npm run start-Mac`
-- for Windows:  `npm run start-Windows`
+- Mac:      `npm run start-Mac`
+- Linux:    `npm run start-Linux` 
+- Windows:  `npm run start-Windows`
 
 ## Notes
 
