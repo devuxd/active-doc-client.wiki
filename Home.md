@@ -33,6 +33,14 @@ In the `bin` folder there is a `srcml.exe`, it is likely that you have not:
 Uninstall all places where srcML has been installed. Make sure you have the right srcML version. Follow the installation wizard and be sure to select the correct path for installation: "C:\Program Files\srcML 0.9.5\".
 
 ### Linux
+When installing srcml the following error might occur:
+`srcml: error while loading shared libraries: libcrypto.so.1.1: cannot open shared object file: No such file or directory`
+
+The reason might be that the latest Linux systems use a different OpenSSL Version. To solve this issue run the following commands:
+- `wget http://nz2.archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl1.1_1.1.1f-1ubuntu2.19_amd64.deb`
+- `sudo dpkg -i libssl1.1_1.1.1f-1ubuntu2.19_amd64.deb`
+Be sure to use the updated `.deb` files. 
+
 To verify the installation of the correct version of srcml:
 
 1. Use `apt list --installed | grep srcml` to check the version.
