@@ -33,18 +33,33 @@ In the `bin` folder there is a `srcml.exe`, it is likely that you have not:
 Uninstall all places where srcML has been installed. Make sure you have the right srcML version. Follow the installation wizard and be sure to select the correct path for installation: "C:\Program Files\srcML 0.9.5\".
 
 ### Linux
-When installing srcml the following error might occur:
-`srcml: error while loading shared libraries: libcrypto.so.1.1: cannot open shared object file: No such file or directory`
+When installing srcml, you may encounter the following error message: `srcml: error while loading shared libraries: libcrypto.so.1.1: cannot open shared object file: No such file or directory.`
 
-The reason might be that the latest Linux systems use a different OpenSSL Version. To solve this issue run the following commands:
-- `wget http://nz2.archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl1.1_1.1.1f-1ubuntu2.19_amd64.deb`
-- `sudo dpkg -i libssl1.1_1.1.1f-1ubuntu2.19_amd64.deb`
-Be sure to use the updated `.deb` files. 
+This issue may arise due to differences in OpenSSL versions on modern Linux systems. To resolve this problem, please follow these steps:
 
-To verify the installation of the correct version of srcml:
+1. Download the required libssl package:
+```bash
+wget http://nz2.archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl1.1_1.1.1f-1ubuntu2.19_amd64.deb
+```
 
-1. Use `apt list --installed | grep srcml` to check the version.
-2. `srcml <supported_file_name>`: to confirm whether srcml is installed and working correctly or not
+2. Install the downloaded package using dpkg (replace `libssl1.1_1.1.1f-1ubuntu2.19_amd64.deb` with the actual filename if it has changed):
+```bash
+sudo dpkg -i libssl1.1_1.1.1f-1ubuntu2.19_amd64.deb
+```
+
+Ensure that you are using the most up-to-date .deb files.
+
+To verify the successful installation of the correct version of srcml and check its version:
+
+1. Use the following command to list the installed srcml packages:
+```bash
+apt list --installed | grep srcml
+```
+
+2. To confirm whether srcml is correctly installed and functioning, run:
+```bash
+srcml <supported_file_name>
+```
 
 ## Preparing the Environment for using the tool
 
