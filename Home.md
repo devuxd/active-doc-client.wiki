@@ -47,7 +47,7 @@ There might be some errors in code (unknown libraries). As we are not going to r
 ## Installing the IntelliJ plugin
 
 Download the latest version of ActiveDocumentation plugin:
-https://github.com/devuxd/ActiveDocumentation/blob/version4-learning-DR/ActiveDocumentationPlugin.zip
+https:[//github.com/devuxd/ActiveDocumentation/blob/version4-learning-DR/ActiveDocumentationPlugin.zip](https://github.com/devuxd/ActiveDocumentation/blob/version3/ActiveDocumentationPlugin.zip)
 
 ActiveDocumentationPlugin.zip is the plugin file (Do NOT unzip the file).
 
