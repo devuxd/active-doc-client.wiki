@@ -156,7 +156,7 @@ This file should be added to the directory of any java project that you want to 
 # 4. Running the web-app
 
 1. Download the [zipped package](https://github.com/devuxd/active-doc-client/releases/download/ActiveLLM/ActiveDoc-LLM-logged.zip).
-2. Unzip `ActiveDoc-LLM-logged.zip`.
+2. Unzip the package.
 3. Open `index.html` in the browser (preferably Chrome).
 
 # Notes
