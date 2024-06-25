@@ -22,7 +22,7 @@ Check if you have Homebrew installed, using the command `brew -v`
 #### Install the following packages with Homebrew:
 
 1. Install antlr2. Note that this library is disabled in brew, so, we need to take additional steps. [Learn](https://www.macphpstudy.com/help-4-6.html) [more](https://stackoverflow.com/questions/73586208/can-you-install-disabled-homebrew-packages).
- * Run `brew install antlr2`
+ * Run `brew install antlr2` (there would be errors.)
  * Run `export HOMEBREW_NO_INSTALL_FROM_API=1`
  * Run `brew edit antlr2` which will automatically edit the repository file using vim
  * Type `i` to enable editing 
