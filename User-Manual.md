@@ -6,7 +6,9 @@ There are 4 steps for setting up ActiveDocumentation.
 
 # 1. Installing srcML
 
-srcML is a foundational library used for parsing the code in the tool.  
+srcML is a foundational library used for parsing the code in the tool.
+ 
+When downloading srcML, your browser might block the download. You will need to override this block to proceed. 
 
 ## macOS
 
