@@ -42,8 +42,6 @@ Check if you have Homebrew installed, using the command `brew -v`
 * You need to [overrule this block](https://support.apple.com/guide/mac-help/apple-cant-check-app-for-malicious-software-mchleab3a043/mac).
 5. Check to see if the output is an xml text.
 
-
-
 ## Windows
 
 1. Download the installer for Windows: [32bit](http://131.123.42.38/lmcrs/beta/srcML-Win.exe) or [64bit](http://131.123.42.38/lmcrs/beta/srcML-Win-64.exe).
@@ -59,6 +57,13 @@ In the `bin` folder there is a `srcml.exe`, it is likely that you have not:
 
 Uninstall all places where srcML has been installed. Make sure you have the right srcML version. Follow the installation wizard and be sure to select the correct path for installation: "C:\Program Files\srcML 0.9.5\".
 
+#### Check if srcml is installed correctly.
+1. Create a Java file (for example, `mycode.java`) and write a sample Java code snippet (for example, `public class A {}`).
+2. Save the Java file on your desired directory.
+3. In terminal navigate to that directory.
+4. Run `srcml mycode.java`.
+5. Check to see if the output is an xml text.
+
 ## Linux
 When installing srcml, you may encounter the following error message: `srcml: error while loading shared libraries: libcrypto.so.1.1: cannot open shared object file: No such file or directory.`
 
@@ -72,13 +77,13 @@ This issue may arise due to differences in OpenSSL versions on modern Linux syst
 
 Ensure that you are using the most up-to-date .deb files.
 
-To verify the successful installation of the correct version of srcml and check its version:
+#### Check if srcml is installed correctly.
 
-1. Use the following command to list the installed srcml packages:
-`apt list --installed | grep srcml`
-
-2. To confirm whether srcml is correctly installed and functioning, run:
-`srcml <supported_file_name>`
+1. Create a Java file (for example, `mycode.java`) and write a sample Java code snippet (for example, `public class A {}`).
+2. Save the Java file on your desired directory.
+3. In terminal navigate to that directory.
+4. Run `srcml mycode.java`.
+5. Check to see if the output is an xml text.
 
 # 2. Installing the plugin
 
