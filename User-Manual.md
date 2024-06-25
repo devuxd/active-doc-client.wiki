@@ -60,8 +60,10 @@ The output would look like this:
 
 1. Download the installer for Windows: [32bit](http://131.123.42.38/lmcrs/beta/srcML-Win.exe) or [64bit](http://131.123.42.38/lmcrs/beta/srcML-Win-64.exe).
 2. Use the installation wizard to install srcML.
-3. Make sure the path that is selected  for installation is `C:\Program Files\srcML 0.9.5\`. On Windows, this is likely not the default installation path, so be sure to change it if not.
-3. After the installation is complete, add srcML path: In terminal run `set PATH=%PATH%;C:\Program Files\srcML 0.9.5\bin`
+* Make sure the path that is selected  for installation is `C:\Program Files\srcML 0.9.5\`. On Windows, this is likely not the default installation path, so be sure to change it if not.
+* There is no need to create a shortcut for srcML.
+* Leave other options as default.
+3. After the installation is completed, add srcML path: In terminal run `set PATH=%PATH%;C:\Program Files\srcML 0.9.5\bin`
 4. Close and re-open the terminal.
 
 #### Troubleshooting
