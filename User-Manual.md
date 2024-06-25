@@ -62,7 +62,7 @@ To verify the successful installation of the correct version of srcml and check 
 2. To confirm whether srcml is correctly installed and functioning, run:
 `srcml <supported_file_name>`
 
-# Installing the plugin
+# 2. Installing the plugin
 
 ## IntelliJ IDE
 
