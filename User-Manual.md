@@ -46,6 +46,7 @@ Check if you have Homebrew installed, using the command `brew -v`
 4. Run `srcml mycode.java`.
 * Your system may block `srcml` and/or `libsrcml.dylib` for security.
 * You need to [overrule this block](https://support.apple.com/guide/mac-help/apple-cant-check-app-for-malicious-software-mchleab3a043/mac).
+* Restart the terminal before retrying.
 5. Check to see if the output is an xml text.
 The output would look like this:
 ```xml
