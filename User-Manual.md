@@ -30,8 +30,8 @@ Check if you have Homebrew installed, using the command `brew -v`
 
 #### Download and unzip the srcML package for macOS from [here](http://131.123.42.38/lmcrs/beta/srcML-MacElCapitan.tar.gz). Then copy the executable `srcml` file to `/usr/local/bin` and `libsrcml.dylib` to `/usr/local/lib`.
 1. Navigate to the unzipped downloaded package. `cd srcML`.
-1. `sudo cp lib/libsrcml.dylib /usr/local/lib` (enter your password when prompted)
-2. `sudo cp bin/srcml /usr/local/bin`
+1. Run `sudo cp lib/libsrcml.dylib /usr/local/lib` (enter your password when prompted)
+2. Run `sudo cp bin/srcml /usr/local/bin`
 
 #### Check if srcml is installed correctly.
 1. Create a Java file (for example, `mycode.java`) and write a sample Java code snippet (for example, `public class A {}`).
@@ -39,7 +39,7 @@ Check if you have Homebrew installed, using the command `brew -v`
 3. In terminal navigate to that directory.
 4. Run `srcml mycode.java`.
 * Your system may block `srcml` and/or `libsrcml.dylib` for security.
-* You need to overrule this block.
+* You need to [overrule this block](https://support.apple.com/guide/mac-help/apple-cant-check-app-for-malicious-software-mchleab3a043/mac).
 5. Check to see if the output is an xml text.
 
 
