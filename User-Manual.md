@@ -4,12 +4,12 @@ There are 4 steps for setting up ActiveDocumentation.
 * Adding `spmf.jar` library.
 * Running the web-app.
 
+**The browser or system might block the download or execution. When prompted, override the block to proceed.**
+
 # 1. Installing srcML
 
 srcML is a foundational library used for parsing the code in the tool.
  
-When downloading srcML, your browser might block the download. You will need to override this block to proceed. 
-
 ## macOS
 
 #### Install Homebrew if not installed.
@@ -60,7 +60,9 @@ The output would look like this:
 
 1. Download the installer for Windows: [32bit](http://131.123.42.38/lmcrs/beta/srcML-Win.exe) or [64bit](http://131.123.42.38/lmcrs/beta/srcML-Win-64.exe).
 2. Use the installation wizard to install srcML.
-3. Make sure the path that is selected  for installation is "C:\Program Files\srcML 0.9.5\". On Windows, this is likely not the default installation path, so be sure to change it if not.
+3. Make sure the path that is selected  for installation is `C:\Program Files\srcML 0.9.5\`. On Windows, this is likely not the default installation path, so be sure to change it if not.
+3. Add srcML path. In terminal run `set PATH=%PATH%;C:\Program Files\srcML 0.9.5\bin`
+4. Close and re-open the terminal.
 
 #### Troubleshooting
 
@@ -73,7 +75,7 @@ In the `bin` folder there is a `srcml.exe`, it is likely that you have not:
 
 Uninstall all places where srcML has been installed. Make sure you have the right srcML version. Follow the installation wizard and be sure to select the correct path for installation: "C:\Program Files\srcML 0.9.5\".
 
-#### Check if srcml is installed correctly.
+#### Check if srcML is installed correctly.
 1. Create a Java file (for example, `mycode.java`) and write a sample Java code snippet (for example, `public class A {}`).
 2. Save the Java file on your desired directory.
 3. In terminal navigate to that directory.
@@ -145,7 +147,11 @@ To install the VS Code extension:
 This file is a library which is essential for the process of extracting design rules from the codebase.
 
 1. Download [`spmf.jar`](https://github.com/devuxd/active-doc-client/releases/download/ActiveLLM/spmf.jar).
-2. Copy it to the **root directory** of the project open in the IDE.
+2. Open any java project that you want to work on in the IDE.
+3. Copy it to the **root directory** of the project open in the IDE.
+
+#### Note
+This file should be added to the directory of any java project that you want to work on.
 
 # 4. Running the web-app
 
