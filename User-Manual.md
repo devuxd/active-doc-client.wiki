@@ -1,4 +1,8 @@
-There are 4 steps for setting up ActiveDocumentation:
+There are 4 steps for setting up ActiveDocumentation.
+* Installing srcML.
+* Installing the plugin.
+* Adding `spmf.jar` library.
+* Running the web-app.
 
 # 1. Installing srcML
 
@@ -28,12 +32,12 @@ Check if you have Homebrew installed, using the command `brew -v`
 2. Install boost `brew install boost`
 3. Install cmake `brew install cmake`
 
-#### Download and unzip the srcML package for macOS from [here](http://131.123.42.38/lmcrs/beta/srcML-MacElCapitan.tar.gz). Then copy the executable `srcml` file to `/usr/local/bin` and `libsrcml.dylib` to `/usr/local/lib`.
+#### Download and unzip the srcML package for macOS from [here](http://131.123.42.38/lmcrs/beta/srcML-MacElCapitan.tar.gz).
 1. Navigate to the unzipped downloaded package. `cd srcML`.
 1. Run `sudo cp lib/libsrcml.dylib /usr/local/lib` (enter your password when prompted)
 2. Run `sudo cp bin/srcml /usr/local/bin`
 
-#### Check if srcml is installed correctly.
+#### Check if srcML is installed correctly.
 1. Create a Java file (for example, `mycode.java`) and write a sample Java code snippet (for example, `public class A {}`).
 2. Save the Java file on your desired directory.
 3. In terminal navigate to that directory.
@@ -41,12 +45,21 @@ Check if you have Homebrew installed, using the command `brew -v`
 * Your system may block `srcml` and/or `libsrcml.dylib` for security.
 * You need to [overrule this block](https://support.apple.com/guide/mac-help/apple-cant-check-app-for-malicious-software-mchleab3a043/mac).
 5. Check to see if the output is an xml text.
+The output would look like this:
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<unit xmlns="http://www.srcML.org/srcML/src" revision="0.9.5" language="Java" filename="mycode.java"><class><specifier>public</specifier> class <name>A</name> <block>{}</block></class></unit>
+```
 
 ## Windows
+
+#### Download and install srcML.
 
 1. Download the installer for Windows: [32bit](http://131.123.42.38/lmcrs/beta/srcML-Win.exe) or [64bit](http://131.123.42.38/lmcrs/beta/srcML-Win-64.exe).
 2. Use the installation wizard to install srcML.
 3. Make sure the path that is selected  for installation is "C:\Program Files\srcML 0.9.5\". On Windows, this is likely not the default installation path, so be sure to change it if not.
+
+#### Troubleshooting
 
 In the case that you install srcML, but run the console and get the error:
 ```Cannot run program “C:\Program Files\srcML 0.9.5\bin\srcml” ```
@@ -63,9 +76,21 @@ Uninstall all places where srcML has been installed. Make sure you have the righ
 3. In terminal navigate to that directory.
 4. Run `srcml mycode.java`.
 5. Check to see if the output is an xml text.
+The output would look like this:
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<unit xmlns="http://www.srcML.org/srcML/src" revision="0.9.5" language="Java" filename="mycode.java"><class><specifier>public</specifier> class <name>A</name> <block>{}</block></class></unit>
+```
 
 ## Linux
-When installing srcml, you may encounter the following error message: `srcml: error while loading shared libraries: libcrypto.so.1.1: cannot open shared object file: No such file or directory.`
+
+#### Download and Install srcML.
+
+Download the proper file from [http://131.123.42.38/lmcrs/beta/](http://131.123.42.38/lmcrs/beta/) and install it.
+
+#### Troubleshooting
+
+When installing srcML, you may encounter the following error message: `srcml: error while loading shared libraries: libcrypto.so.1.1: cannot open shared object file: No such file or directory.`
 
 This issue may arise due to differences in OpenSSL versions on modern Linux systems. To resolve this problem, please follow these steps:
 
@@ -77,15 +102,22 @@ This issue may arise due to differences in OpenSSL versions on modern Linux syst
 
 Ensure that you are using the most up-to-date .deb files.
 
-#### Check if srcml is installed correctly.
+#### Check if srcML is installed correctly.
 
 1. Create a Java file (for example, `mycode.java`) and write a sample Java code snippet (for example, `public class A {}`).
 2. Save the Java file on your desired directory.
 3. In terminal navigate to that directory.
 4. Run `srcml mycode.java`.
 5. Check to see if the output is an xml text.
+The output would look like this:
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<unit xmlns="http://www.srcML.org/srcML/src" revision="0.9.5" language="Java" filename="mycode.java"><class><specifier>public</specifier> class <name>A</name> <block>{}</block></class></unit>
+```
 
 # 2. Installing the plugin
+
+ActiveDocumentation is implemented for two IDEs; IntelliJ and VS Code.
 
 ## IntelliJ IDE
 
@@ -105,14 +137,24 @@ To install the VS Code extension:
 4. Click on the "..." menu at the top of the Extensions view and select "Install from VSIX...".
 5. Navigate to the `activedoc-0.0.3.vsix` file, select it, and click "Open".
 
-# 3. Opening the web-app
+# 3. Adding `spmf.jar`
+
+This file is a library which is essential for the process of extracting design rules from the codebase.
+
+1. Download [`spmf.jar`](https://github.com/devuxd/active-doc-client/releases/download/ActiveLLM/spmf.jar).
+2. Copy it to the **root directory** of the project open in the IDE.
+
+# 4. Running the web-app
 
 1. Download the [zipped package](https://github.com/devuxd/active-doc-client/releases/download/ActiveLLM/ActiveDoc-LLM-logged.zip).
 2. Unzip `ActiveDoc-LLM-logged.zip`.
-3. Open `index.html` in the browser.
+3. Open `index.html` in the browser (preferably Chrome).
 
-# 4. Adding `spmf.jar`
+# Notes
 
-1. Download [`spmf.jar`](https://github.com/devuxd/active-doc-client/releases/download/ActiveLLM/spmf.jar).
-2. Copy it to the root directory of the project open in the IDE.
+* Make sure only **ONE** project is open in the IDE.
+* If more projects are open, close all and re-open one project.
+* If after mining design rules, no design rule is found, make sure `spmf.jar` files is correctly added to the root directory.
+* If the web-app doesn't respond, refresh the web-app.
+* If the IDE throws an error for websocket, `Address already in use`, close the IDE and wait for a few minutes, and open the IDE again.
 
