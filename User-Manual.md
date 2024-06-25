@@ -159,5 +159,5 @@ This file is a library which is essential for the process of extracting design r
 * If more projects are open, close all and re-open one project.
 * If after mining design rules, no design rule is found, make sure `spmf.jar` files is correctly added to the root directory.
 * If the web-app doesn't respond, refresh the web-app.
-* If the IDE throws an error for websocket, `Address already in use`, close the IDE and wait for a few minutes, and open the IDE again.
+* If the IDE throws an error for websocket, `Address already in use`, close the IDE and wait for a few minutes, and open the IDE again. (This error is not relevant to the IDE, so clearing the cache is not effective.)
 
