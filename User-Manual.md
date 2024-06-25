@@ -28,9 +28,8 @@ Install srcML version *0.9.5* from http://131.123.42.38/lmcrs/beta/
 
 ## Windows
 
-1. Make sure you are installing srcML 0.9.5. The current srcML version is 1.0.0, so you will have to go to the "previous releases" link at the bottom of the "srcML Download" page.
-2. On Windows, use the installation wizard to install srcML.
-3. Make sure the path that is selected  for installation is "C:\Program Files\srcML 0.9.5\". On Windows, this is likely not the default installation path, so be sure to change it if not.
+1. On Windows, use the installation wizard to install srcML.
+2. Make sure the path that is selected  for installation is "C:\Program Files\srcML 0.9.5\". On Windows, this is likely not the default installation path, so be sure to change it if not.
 
 In the case that you install srcML, but run the console and get the error:
 ```Cannot run program “C:\Program Files\srcML 0.9.5\bin\srcml” ```
