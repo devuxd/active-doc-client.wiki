@@ -1,8 +1,7 @@
-There are 4 steps for setting up ActiveDocumentation.
+There are 3 steps for setting up ActiveDocumentation.
 * Installing srcML.
 * Installing the plugin.
-* Adding `spmf.jar` library.
-* Running the web-app.
+* Running the tool (Adding `spmf.jar` library and Running the web-app).
 
 **The browser or system might block the download or execution. When prompted, override the block to proceed.**
 
@@ -19,35 +18,64 @@ Check if you have Homebrew installed, using the command `brew -v`
 * Don’t forget to complete the installation by checking on the ‘Next Steps’ output in your terminal. 
 * Close your terminal and re-open it after completing installing brew. 
 
+#### Create `/usr/local/lib/` and `/usr/local/bin/ directories if they do not exists.
+
+1. Run `ln /usr/local/lib`
+ * If the output is `ln: /usr/local/lib: Is a directory`, then the directory exists.
+ * If the output is `ln: /usr/local/lib: No such file or directory`, then the directory does not exists and it should be created:
+   * Run `sudo mkdir -p -m 775 /usr/local/lib` (enter your password when prompted)
+
+2. Run `ln /usr/local/bin`
+ * If the output is `ln: /usr/local/bin: Is a directory`, then the directory exists.
+ * If the output is `ln: /usr/local/bin: No such file or directory`, then the directory does not exists and it should be created:
+   * Run `sudo mkdir -p -m 775 /usr/local/bin` (enter your password when prompted)
+   * Run command `echo $PATH`
+   * If `/usr/local/bin` is not in the environmental variable, add it by running `export PATH=$PATH:/usr/local/bin`
+
+3. If you created any directory, close your current terminal, and open a new one.
+
 #### Install the following packages with Homebrew:
 
 1. Install antlr2. Note that this library is disabled in brew, so, we need to take additional steps. [Learn](https://www.macphpstudy.com/help-4-6.html) [more](https://stackoverflow.com/questions/73586208/can-you-install-disabled-homebrew-packages).
  * Run `brew install antlr2` (there would be errors.)
  * Run `export HOMEBREW_NO_INSTALL_FROM_API=1`
- * Run `brew edit antlr2` which will automatically edit the repository file using vim
+ * Run `brew edit antlr2` which will automatically download the repository
+ * Again run `brew install antlr2` (there would be errors.)
+ * Again run `brew edit antlr2` which will automatically edit the repository file using vim
  * Type `i` to enable editing 
  * Find the line `keg_only :versioned_formula` add # in front of it to comment out the line
- * Find the line `disable! date: "xxxx", because: xxxx`, add # before it to comment out this line
+ * Find the line `disable! date: "xxxx", because: xxxx`, add # before it to comment out this line (Note that `xxx` is a placeholder.)
  * Click on the escape button and type `:wq`  to save and exit edit
  * Run `HOMEBREW_NO_INSTALL_FROM_API=1 brew install antlr2`
 
 2. Install boost `brew install boost`
 3. Install cmake `brew install cmake`
 
-#### Download and unzip the srcML package for macOS from [here](http://131.123.42.38/lmcrs/beta/srcML-MacElCapitan.tar.gz).
+#### Download and unzip the srcML package for macOS from [here](http://131.123.42.38/lmcrs/beta/srcML-MacElCapitan.tar.gz). Your bowser may block this download, so you need to overrule this block.
 1. Navigate to the unzipped downloaded package. `cd srcML`.
 1. Run `sudo cp lib/libsrcml.dylib /usr/local/lib` (enter your password when prompted)
 2. Run `sudo cp bin/srcml /usr/local/bin`
 
 #### Check if srcML is installed correctly.
-1. Create a Java file (for example, `mycode.java`) and write a sample Java code snippet (for example, `public class A {}`).
+1. Using any approach you like, create a Java file (for example, `mycode.java`) and write a sample Java code snippet (for example, `public class A {}`).
 2. Save the Java file on your desired directory.
 3. In terminal navigate to that directory.
-4. Run `srcml mycode.java`.
-* Your system may block `srcml` and/or `libsrcml.dylib` for security.
-* You need to [overrule this block](https://support.apple.com/guide/mac-help/apple-cant-check-app-for-malicious-software-mchleab3a043/mac).
-* Restart the terminal before retrying.
-5. Check to see if the output is an xml text.
+4. Run `srcml mycode.java`. You may receive a popup saying `srcml` is blocked.
+5. You need to unblock the app:
+* Open System Settings, Security & Privacy tab.
+* Scroll down to Security section.
+* Look for message regarding `srcml` and click on `Allow Anyway` for the message.
+* Close your terminal and open a new one.
+
+6. Again run `srcml mycode.java`. You may receive a popup saying `libsrcml.dylib` is blocked.
+7. Again you need to unblock the app:
+* Open System Settings, Security & Privacy tab.
+* Scroll down to Security section.
+* Look for message regarding `libsrcml.dylib` and click on `Allow Anyway` for the message.
+* Close your terminal and open a new one.
+
+8. Again run `srcml mycode.java`.
+9. Check to see if the output is an xml text.
 The output would look like this:
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -78,7 +106,7 @@ In the `bin` folder there is a `srcml.exe`, it is likely that you have not:
 Uninstall all places where srcML has been installed. Make sure you have the right srcML version. Follow the installation wizard and be sure to select the correct path for installation: "C:\Program Files\srcML 0.9.5\".
 
 #### Check if srcML is installed correctly.
-1. Create a Java file (for example, `mycode.java`) and write a sample Java code snippet (for example, `public class A {}`).
+1. Using any approach you like, create a Java file (for example, `mycode.java`) and write a sample Java code snippet (for example, `public class A {}`).
 2. Save the Java file on your desired directory.
 3. In terminal navigate to that directory.
 4. Run `srcml mycode.java`.
@@ -111,7 +139,7 @@ Ensure that you are using the most up-to-date .deb files.
 
 #### Check if srcML is installed correctly.
 
-1. Create a Java file (for example, `mycode.java`) and write a sample Java code snippet (for example, `public class A {}`).
+1. Using any approach you like, create a Java file (for example, `mycode.java`) and write a sample Java code snippet (for example, `public class A {}`).
 2. Save the Java file on your desired directory.
 3. In terminal navigate to that directory.
 4. Run `srcml mycode.java`.
@@ -144,22 +172,19 @@ To install the VS Code extension:
 4. Click on the "..." menu at the top of the Extensions view and select "Install from VSIX...".
 5. Navigate to the `activedoc-0.0.3.vsix` file, select it, and click "Open".
 
-# 3. Adding `spmf.jar`
+# 3. Running the tool
 
-This file is a library which is essential for the process of extracting design rules from the codebase.
+1. Adding `spmf.jar`. This file is a library which is essential for the process of extracting design rules from the codebase. **This file should be added to the directory of any java project that you want to work on.**
 
-1. Download [`spmf.jar`](https://github.com/devuxd/active-doc-client/releases/download/ActiveLLM/spmf.jar).
-2. Open any java project that you want to work on in the IDE.
-3. Copy it to the **root directory** of the project open in the IDE.
+* Download [`spmf.jar`](https://github.com/devuxd/active-doc-client/releases/download/ActiveLLM/spmf.jar).
+* Open any java project that you want to work on in the IDE.
+* Copy it to the **root directory** of the project open in the IDE.
 
-#### Note
-This file should be added to the directory of any java project that you want to work on.
+2. Running the web-app
 
-# 4. Running the web-app
-
-1. Download the [zipped package](https://github.com/devuxd/active-doc-client/releases/download/ActiveLLM/ActiveDoc-LLM-logged.zip).
-2. Unzip the package.
-3. Open `index.html` in the browser (preferably Chrome).
+* Download the [zipped package](https://github.com/devuxd/active-doc-client/releases/download/ActiveLLM/ActiveDoc-LLM-logged.zip).
+* Unzip the package.
+* Open `index.html` in the browser (preferably Chrome).
 
 # Notes
 
