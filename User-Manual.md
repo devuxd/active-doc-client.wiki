@@ -64,16 +64,16 @@ Check if you have Homebrew installed, using the command `brew -v`
 5. Type `:wq` to save the changes and quit.
 6. Run `srcml mycode.java`. You may receive a popup saying `srcml` is blocked.
 7. You need to unblock the app:
-* Open System Settings, Security & Privacy tab.
-* Scroll down to Security section.
-* Look for message regarding `srcml` and click on `Allow Anyway` for the message.
+* Open System Settings, Privacy & Security tab.
+* Scroll down to the Security section.
+* Look for the message `"srcml" was blocked from use ...` and click on `Allow Anyway`.
 * Close your terminal and open a new one.
 
 8. Again run `srcml mycode.java`. You may receive a popup saying `libsrcml.dylib` is blocked.
 9. Again you need to unblock the app:
-* Open System Settings, Security & Privacy tab.
-* Scroll down to Security section.
-* Look for message regarding `libsrcml.dylib` and click on `Allow Anyway` for the message.
+* Open System Settings, Privacy & Security tab.
+* Scroll down to thee Security section.
+* Look for the message `"libsrcml.dylib" was blocked from use ...` and click on `Allow Anyway`.
 * Close your terminal and open a new one.
 
 10. Again run `srcml mycode.java`.
@@ -166,7 +166,7 @@ The output would look like this:
 
 # 2. Installing the plugin
 
-ActiveDocumentation is implemented for two IDEs; IntelliJ and VS Code.
+ActiveDocumentation is implemented for two IDEs; IntelliJ and Visual Studio (VS Code).
 
 ## IntelliJ IDE
 
@@ -176,35 +176,34 @@ ActiveDocumentation is implemented for two IDEs; IntelliJ and VS Code.
 
 2. Install ActiveDocumentationPlugin.zip as [instructed in the official website](https://www.jetbrains.com/help/idea/managing-plugins.html#install_plugin_from_disk).
 
-## VS Code
+## Visual Studio
 
 To install the VS Code extension:
 
+1. Update your IDE to the recent version as instructed on the [official website](https://learn.microsoft.com/en-us/visualstudio/install/update-visual-studio?view=vs-2022).
+* You can check to see if an update is available by choosing "Help" from the menu bar, and then choosing "Check for Updates".
 1. Download [activedoc-0.0.3.vsix](https://github.com/devuxd/ActiveDocumentation-VSCode/releases/download/ActiveLLM/activedoc-0.0.3.vsix).
 2. Open VS Code.
 3. Go to the Extensions view by clicking on the square icon on the sidebar or pressing Ctrl+Shift+X.
 4. Click on the "..." menu at the top of the Extensions view and select "Install from VSIX...".
 5. Navigate to the `activedoc-0.0.3.vsix` file, select it, and click "Open".
+6. Watch for messages from the IDE in the bottom left corner indicating the successful installation.
 
 # 3. Running the tool
 
-1. Adding `spmf.jar`. This file is a library which is essential for the process of extracting design rules from the codebase. **This file should be added to the directory of any java project that you want to work on.**
-
-* Download [`spmf.jar`](https://github.com/devuxd/active-doc-client/releases/download/ActiveLLM/spmf.jar).
-* Open any java project that you want to work on in the IDE.
-* Copy it to the **root directory** of the project open in the IDE.
-
-2. Running the web-app
-
-* Download the [zipped package](https://github.com/devuxd/active-doc-client/releases/download/ActiveLLM/ActiveDoc-LLM-logged.zip).
-* Unzip the package.
-* Open `index.html` in the browser (preferably Chrome).
-
-# Notes
-
+1. Open your desired java projects in the IDE (IntelliJ or VS Code).
 * Make sure only **ONE** project is open in the IDE.
 * If more projects are open, close all and re-open one project.
-* If after mining design rules, no design rule is found, make sure `spmf.jar` files is correctly added to the root directory.
+2. Download [`spmf.jar`](https://github.com/devuxd/active-doc-client/releases/download/ActiveLLM/spmf.jar).
+* This file is a library which is essential for the process of extracting design rules from the codebase. 
+3. Copy `spmf.jar` to the **root directory of the project**. 
+* Note: `spmf.jar` should be added for all java projects you wish to work on.
+4. Download the [zipped package](https://github.com/devuxd/active-doc-client/releases/download/ActiveLLM/ActiveDoc-LLM-logged.zip) for the web-app.
+5. Unzip the package.
+6. Open `index.html` in the browser (preferably Chrome).
 * If the web-app doesn't respond, refresh the web-app.
+
+# Notes
+* If after mining design rules, no design rule is found, make sure `spmf.jar` files is correctly added to the root directory.
 * If the IDE throws an error for websocket, `Address already in use`, close the IDE and wait for a few minutes, and open the IDE again. (This error is not relevant to the IDE, so clearing the cache is not effective.)
 
