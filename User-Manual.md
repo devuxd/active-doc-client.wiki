@@ -91,8 +91,14 @@ The output would look like this:
 * Make sure the path that is selected  for installation is `C:\Program Files\srcML 0.9.5\`. On Windows, this is likely not the default installation path, so be sure to change it if not.
 * There is no need to create a shortcut for srcML.
 * Leave other options as default.
-3. After the installation is completed, add srcML path: In terminal run `set PATH=%PATH%;C:\Program Files\srcML 0.9.5\bin`
+3. After the installation is completed, [add srcML path](https://www.architectryan.com/2018/03/17/add-to-the-path-on-windows-10/):
+* Open the Start Search, type in “env”, and choose “Edit the system environment variables”.
+* Click the “Environment Variables…” button.
+* Under the “System Variables” section (the lower half), find the row with `Path` in the first column, and click edit.
+* The “Edit environment variable” UI will appear. Here, you can click “New” and type in `C:\Program Files\srcML 0.9.5\bin`.
+* Dismiss all of the dialogs by choosing “OK”. Your changes are saved.
 4. Close and re-open the terminal.
+5. To test it, in new PowerShell window, run `$env:PATH` and check if `C:\Program Files\srcML 0.9.5\bin` exists in the output.
 
 #### Troubleshooting
 
