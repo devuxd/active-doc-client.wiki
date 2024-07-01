@@ -51,7 +51,7 @@ Check if you have Homebrew installed, using the command `brew -v`
 2. Install boost `brew install boost`
 3. Install cmake `brew install cmake`
 
-#### Download and unzip the srcML package for macOS from [here](http://131.123.42.38/lmcrs/beta/srcML-MacElCapitan.tar.gz). Your bowser may block this download, so you need to overrule this block.
+#### Download and unzip the srcML package for macOS from [here](https://github.com/devuxd/active-doc-client/releases/download/ActiveLLM/srcML-MacElCapitan.tar.gz). Your bowser may block this download, so you need to overrule this block.
 1. Navigate to the unzipped downloaded package. `cd srcML`.
 1. Run `sudo cp lib/libsrcml.dylib /usr/local/lib` (enter your password when prompted)
 2. Run `sudo cp bin/srcml /usr/local/bin`
@@ -86,7 +86,7 @@ The output would look like this:
 
 #### Download and install srcML.
 
-1. Download the installer for Windows: [32bit](http://131.123.42.38/lmcrs/beta/srcML-Win.exe) or [64bit](http://131.123.42.38/lmcrs/beta/srcML-Win-64.exe).
+1. Download the installer for Windows: [32bit](https://github.com/devuxd/active-doc-client/releases/download/ActiveLLM/srcML-Win.exe) or [64bit](https://github.com/devuxd/active-doc-client/releases/download/ActiveLLM/srcML-Win-64.exe).
 2. Use the installation wizard to install srcML.
 * Make sure the path that is selected  for installation is `C:\Program Files\srcML 0.9.5\`. On Windows, this is likely not the default installation path, so be sure to change it if not.
 * There is no need to create a shortcut for srcML.
