@@ -51,54 +51,60 @@ Check if you have Homebrew installed, using the command `brew -v`
 2. Install boost `brew install boost`
 3. Install cmake `brew install cmake`
 
-#### Download and unzip the srcML package for macOS from [here](https://github.com/devuxd/active-doc-client/releases/download/ActiveLLM/srcML-MacElCapitan.tar.gz). Your bowser may block this download, so you need to overrule this block.
+#### Download and unzip the srcML package for macOS from [here](https://github.com/devuxd/active-doc-client/releases/download/ActiveLLM/srcML-MacElCapitan.tar.gz).
 1. Navigate to the unzipped downloaded package. `cd srcML`.
 1. Run `sudo cp lib/libsrcml.dylib /usr/local/lib` (enter your password when prompted)
 2. Run `sudo cp bin/srcml /usr/local/bin`
 
 #### Check if srcML is installed correctly.
-1. Using any approach you like, create a Java file (for example, `mycode.java`) and write a sample Java code snippet (for example, `public class A {}`).
-2. Save the Java file on your desired directory.
-3. In terminal navigate to that directory.
-4. Run `srcml mycode.java`. You may receive a popup saying `srcml` is blocked.
-5. You need to unblock the app:
+1. In terminal navigate to your desired directory.
+2. Create and open a new java file by running `vim mycode.java`.
+3. Type `i` to enable editing.
+4. Type `public class A {}`.
+5. Type `:wq` to save the changes and quit.
+6. Run `srcml mycode.java`. You may receive a popup saying `srcml` is blocked.
+7. You need to unblock the app:
 * Open System Settings, Security & Privacy tab.
 * Scroll down to Security section.
 * Look for message regarding `srcml` and click on `Allow Anyway` for the message.
 * Close your terminal and open a new one.
 
-6. Again run `srcml mycode.java`. You may receive a popup saying `libsrcml.dylib` is blocked.
-7. Again you need to unblock the app:
+8. Again run `srcml mycode.java`. You may receive a popup saying `libsrcml.dylib` is blocked.
+9. Again you need to unblock the app:
 * Open System Settings, Security & Privacy tab.
 * Scroll down to Security section.
 * Look for message regarding `libsrcml.dylib` and click on `Allow Anyway` for the message.
 * Close your terminal and open a new one.
 
-8. Again run `srcml mycode.java`.
-9. Check to see if the output is an xml text.
+10. Again run `srcml mycode.java`.
+11. Check to see if the output is an xml text.
 The output would look like this:
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <unit xmlns="http://www.srcML.org/srcML/src" revision="0.9.5" language="Java" filename="mycode.java"><class><specifier>public</specifier> class <name>A</name> <block>{}</block></class></unit>
 ```
 
+12. [Optional step] Run `rm mycode.java` to delete the created java file.
+
 ## Windows
 
 #### Download and install srcML.
 
 1. Download the installer for Windows: [32bit](https://github.com/devuxd/active-doc-client/releases/download/ActiveLLM/srcML-Win.exe) or [64bit](https://github.com/devuxd/active-doc-client/releases/download/ActiveLLM/srcML-Win-64.exe).
-2. Use the installation wizard to install srcML.
-* Make sure the path that is selected  for installation is `C:\Program Files\srcML 0.9.5\`. On Windows, this is likely not the default installation path, so be sure to change it if not.
-* There is no need to create a shortcut for srcML.
-* Leave other options as default.
-3. After the installation is completed, [add srcML path](https://www.architectryan.com/2018/03/17/add-to-the-path-on-windows-10/):
+2. Open the installation wizard to install srcML:
+* Windows may block opening the wizard. Click on "More info" and then click on "Run anyway".
+* Click on "Next", then "I Agree"
+* Select "Do not add srcML to the system PATH" and click on "Next"
+* Make sure the path that is selected for installation is `C:\Program Files\srcML 0.9.5\`. On Windows, this is likely not the default installation path, so be sure to change it if not.
+* Select "Do not create shortcuts", and click on "Install"
+3. After the installation is completed, add srcML path: ([learn more](https://www.architectryan.com/2018/03/17/add-to-the-path-on-windows-10/))
 * Open the Start Search, type in “env”, and choose “Edit the system environment variables”.
 * Click the “Environment Variables…” button.
 * Under the “System Variables” section (the lower half), find the row with `Path` in the first column, and click edit.
 * The “Edit environment variable” UI will appear. Here, you can click “New” and type in `C:\Program Files\srcML 0.9.5\bin`.
 * Dismiss all of the dialogs by choosing “OK”. Your changes are saved.
 4. Close and re-open the terminal.
-5. To test it, in new PowerShell window, run `$env:PATH` and check if `C:\Program Files\srcML 0.9.5\bin` exists in the output.
+5. To test it, in the terminal run `$env:PATH` and check if `C:\Program Files\srcML 0.9.5\bin` exists in the output.
 
 #### Troubleshooting
 
@@ -112,11 +118,12 @@ In the `bin` folder there is a `srcml.exe`, it is likely that you have not:
 Uninstall all places where srcML has been installed. Make sure you have the right srcML version. Follow the installation wizard and be sure to select the correct path for installation: "C:\Program Files\srcML 0.9.5\".
 
 #### Check if srcML is installed correctly.
-1. Using any approach you like, create a Java file (for example, `mycode.java`) and write a sample Java code snippet (for example, `public class A {}`).
-2. Save the Java file on your desired directory.
-3. In terminal navigate to that directory.
-4. Run `srcml mycode.java`.
-5. Check to see if the output is an xml text.
+1. In terminal, navigate to your desired directory.
+2. Create a new java file by running `notepad mycode.java`.
+3. In the opened note, type `public class A {}`.
+4. Save the file and close the notepad.
+5. In the terminal, run `srcml mycode.java`.
+6. Check to see if the output is an xml text.
 The output would look like this:
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
