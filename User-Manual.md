@@ -129,6 +129,7 @@ The output would look like this:
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <unit xmlns="http://www.srcML.org/srcML/src" revision="0.9.5" language="Java" filename="mycode.java"><class><specifier>public</specifier> class <name>A</name> <block>{}</block></class></unit>
 ```
+7. [Optional step] Run `del mycode.java` to delete the created java file.
 
 ## Linux
 
