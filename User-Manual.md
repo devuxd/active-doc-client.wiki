@@ -18,7 +18,7 @@ Check if you have Homebrew installed, using the command `brew -v`
 * Don’t forget to complete the installation by checking on the ‘Next Steps’ output in your terminal. 
 * Close your terminal and re-open it after completing installing brew. 
 
-#### Create `/usr/local/lib/` and `/usr/local/bin/ directories if they do not exists.
+#### Create `/usr/local/lib/` and `/usr/local/bin/` directories if they do not exists.
 
 1. Run `ln /usr/local/lib`
  * If the output is `ln: /usr/local/lib: Is a directory`, then the directory exists.
