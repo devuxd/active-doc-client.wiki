@@ -1,10 +1,17 @@
-### **Goal:** Document the first design decision
-1. Find a design rule applicable to a part of the codebase
-2. Document the design rule in the tool
-3. Identify where in the code the rule applied. If violated:
+## Learn how to work with ActiveDocumentation
+
+The purpose is to get you started with ActiveDocumentation after the setup.
+
+#### Goal: Document your first design rule
+1. Find a Java project that interest you.
+2. Find a design rule applicable to a part of the codebase
+3. Document the design rule in the tool
+4. Identify where in the code the rule applied. If violated:
   * Modify the code violating the design rule OR 
   * Fix the design rule. 
-4. Repeat step 3 until there is no violation.
+5. Repeat step 4 until there is no violation.
+
+***
 
 
 ### What is a design rule?
@@ -60,3 +67,5 @@ For example, adopting a sharded architectural style might be expressed through s
 
 
 Design rules can be expressed through an IF/THEN structure. This structure specifies _when_ and _how_ it should apply. 
+
+***
