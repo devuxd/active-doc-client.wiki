@@ -15,9 +15,9 @@ srcML is a foundational library used for parsing the code in the tool.
 
 1. Check if you have Homebrew installed, using the command `brew -v`
 2. If you don’t have Homebrew in your system, install it using the instructions on the [Homebrew website](https://brew.sh/). 
-* Don’t forget to complete the installation by checking on the ‘Next Steps’ output in your terminal. 
-3. If your laptop is Apple Silicon, you may need to [add](https://stackoverflow.com/questions/66666134/how-to-install-homebrew-on-m1-mac) the path of `brew` to `$PATH`:
-* Run `eval $(/opt/homebrew/bin/brew shellenv)`
+3. Add the path of `brew` to `$PATH`:
+* If your laptop is Apple Silicon, run `eval $(/opt/homebrew/bin/brew shellenv)`
+* Else, run `eval $(/usr/local/bin/brew shellenv)`
 4. Close your terminal and re-open it after completing installing brew. 
 
 #### Create `/usr/local/lib/` and `/usr/local/bin/` directories if they do not exists.
