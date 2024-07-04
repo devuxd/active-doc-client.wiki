@@ -11,82 +11,44 @@ srcML is a foundational library used for parsing the code in the tool.
  
 ## macOS
 
-#### Install Homebrew if not installed.
+#### Download installation scripts.
 
-1. Check if you have Homebrew installed, using the command `brew -v`
-2. If you don’t have Homebrew in your system, install it using the instructions on the [Homebrew website](https://brew.sh/). 
-3. Add the path of `brew` to `$PATH`:
-* If your laptop is Apple Silicon, run `eval $(/opt/homebrew/bin/brew shellenv)`
-* Else, run `eval $(/usr/local/bin/brew shellenv)`
-4. Close your terminal and re-open it after completing installing brew. 
+1. Open Terminal and run `cd ~/Desktop` (Or navigate to your desired directory).
+2. Run `mkdir macOS_installation_scripts`.
+3. Run `cd macOS_installation_scripts`.
+4. Run `curl -OL https://github.com/devuxd/active-doc-client/releases/download/ActiveLLM/macOS_installation_scripts.zip`. This command downloads the installer scripts.
+5. Run `unzip macOS_installation_scripts.zip`
 
-#### Create `/usr/local/lib/` and `/usr/local/bin/` directories if they do not exists.
+#### 1. Install Homebrew if not installed.
 
-1. Run `ln /usr/local/lib`
- * If the output is `ln: /usr/local/lib: Is a directory`, then the directory exists.
- * If the output is `ln: /usr/local/lib: No such file or directory`, then the directory does not exists and it should be created:
-   * Run `sudo mkdir -p -m 775 /usr/local/lib` (enter your password when prompted)
+1. Run `./1_install_homebrew.sh`
+2. Check for messages and errors.
+3. Close your terminal and reopen it.
 
-2. Run `ln /usr/local/bin`
- * If the output is `ln: /usr/local/bin: Is a directory`, then the directory exists.
- * If the output is `ln: /usr/local/bin: No such file or directory`, then the directory does not exists and it should be created:
-   * Run `sudo mkdir -p -m 775 /usr/local/bin` (enter your password when prompted)
-   * Run command `echo $PATH`
-   * If `/usr/local/bin` is not in the environmental variable, add it by running `export PATH=$PATH:/usr/local/bin`
+#### 2. Create `/usr/local/lib/` and `/usr/local/bin/` directories if they do not exists.
 
-3. If you created any directory, close your current terminal, and open a new one.
+1. Run `cd ~/Desktop/macOS_installation_scripts`
+2. Run `./2_create_directories.sh`
+3. Check for messages and errors.
+4. Close your terminal and reopen it.
 
-#### Install the following packages with Homebrew:
+#### 3. Install the required packages:
 
-1. Install antlr2. Note that this library is disabled in brew, so, we need to take additional steps. [Learn](https://www.macphpstudy.com/help-4-6.html) [more](https://stackoverflow.com/questions/73586208/can-you-install-disabled-homebrew-packages).
- * Run `brew install antlr2` (there would be errors.)
- * Run `export HOMEBREW_NO_INSTALL_FROM_API=1`
- * Run `brew edit antlr2` which will automatically download the repository
- * Again run `brew install antlr2` (there would be errors.)
- * Again run `brew edit antlr2` which will automatically edit the repository file using vim
- * Type `i` to enable editing 
- * Find the line `keg_only :versioned_formula` add # in front of it to comment out the line
- * Find the line `disable! date: "xxxx", because: xxxx`, add # before it to comment out this line (Note that `xxx` is a placeholder.)
- * Click on the escape button and type `:wq`  to save and exit edit
- * Run `HOMEBREW_NO_INSTALL_FROM_API=1 brew install antlr2`
+1. Run `cd ~/Desktop/macOS_installation_scripts`
+2. Run `./3_install_libraries.sh`
+3. Check for messages and errors.
 
-2. Install boost `brew install boost`
-3. Install cmake `brew install cmake`
+#### 4. Install srcML.
 
-#### Download and unzip the srcML package for macOS from [here](https://github.com/devuxd/active-doc-client/releases/download/ActiveLLM/srcML-MacElCapitan.tar.gz).
-1. Navigate to the unzipped downloaded package. `cd srcML`.
-1. Run `sudo cp lib/libsrcml.dylib /usr/local/lib` (enter your password when prompted)
-2. Run `sudo cp bin/srcml /usr/local/bin`
+1. Run `./4_install_srcml.sh`
+2. check for messages and errors.
+3. Close your terminal and reopen it.
 
-#### Check if srcML is installed correctly.
-1. In terminal navigate to your desired directory.
-2. Create and open a new java file by running `vim mycode.java`.
-3. Type `i` to enable editing.
-4. Type `public class A {}`.
-5. Type `:wq` to save the changes and quit.
-6. Run `srcml mycode.java`. You may receive a popup saying `srcml` is blocked.
-7. You need to unblock the app:
-* Open System Settings, Privacy & Security tab.
-* Scroll down to the Security section.
-* Look for the message `"srcml" was blocked from use ...` and click on `Allow Anyway`.
-* Close your terminal and open a new one.
+#### 5. Check if srcML is installed correctly.
 
-8. Again run `srcml mycode.java`. You may receive a popup saying `libsrcml.dylib` is blocked.
-9. Again you need to unblock the app:
-* Open System Settings, Privacy & Security tab.
-* Scroll down to the Security section.
-* Look for the message `"libsrcml.dylib" was blocked from use ...` and click on `Allow Anyway`.
-* Close your terminal and open a new one.
-
-10. Again run `srcml mycode.java`.
-11. Check to see if the output is an xml text.
-The output would look like this:
-```xml
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<unit xmlns="http://www.srcML.org/srcML/src" revision="0.9.5" language="Java" filename="mycode.java"><class><specifier>public</specifier> class <name>A</name> <block>{}</block></class></unit>
-```
-
-12. [Optional step] Run `rm mycode.java` to delete the created java file.
+1. Run `cd ~/Desktop/macOS_installation_scripts`
+2. Run `./5_test_srcml.sh`
+3. check for messages and errors.
 
 ## Windows
 
